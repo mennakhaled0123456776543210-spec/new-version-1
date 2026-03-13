@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مختبر غلاف الكواكب العلمي</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0b0d17; color: white; text-align: center; }
+        .container { padding: 20px; }
+        #planet-view { 
+            width: 200px; height: 200px; background: radial-gradient(circle, #4f92ff, #003366); 
+            border-radius: 50%; margin: 20px auto; transition: all 0.5s;
+            box-shadow: 0 0 50px rgba(79, 146, 255, 0.5);
+        }
+        .controls { background: #1a1e2e; padding: 20px; border-radius: 15px; display: inline-block; min-width: 300px; }
+        .stat-card { margin: 10px; padding: 10px; border-bottom: 1px solid #333; }
+        input { width: 80%; }
+        .impact-box { margin-top: 20px; padding: 15px; background: #2c3e50; border-radius: 10px; color: #ecf0f1; }
+        .status-good { color: #2ecc71; }
+        .status-bad { color: #e74c3c; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🚀 مختبر محاكاة الكواكب</h1>
+    <p>تحكم في الفيزياء والكيمياء لترى الأثر على الحياة</p>
+
+    <div id="planet-view"></div>
+
+    <div class="controls">
+        <div class="stat-card">
+            <label>الجاذبية (الفيزياء): <span id="g-val">9.8</span> m/s²</label><br>
+            <input type="range" id="gravity" min="0" max="40" step="0.1" value="9.8" oninput="update()">
+        </div>
+
+        <div class="stat-card">
+            <label>الأكسجين (الكيمياء): <span id="o2-val">21</span> %</label><br>
+            <input type="range" id="oxygen" min="0" max="100" value="21" oninput="update()">
+        </div>
+
+        <div class="impact-box">
+            <h3>🧬 تقرير الحالة الحيوية (الأحياء):</h3>
+            <div id="bio-status">البيئة مناسبة للحياة حالياً.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+function update() {
+    // جلب القيم من المؤشرات
+    let g = document.getElementById('gravity').value;
+    let o2 = document.getElementById('oxygen').value;
+    
+    // تحديث النصوص
+    document.getElementById('g-val').innerText = g;
+    document.getElementById('o2-val').innerText = o2;
+
+    // تأثير بصري على الكوكب (فيزياء وكيمياء)
+    let planet = document.getElementById('planet-view');
+    let scale = 1 + (g / 40); // الجاذبية تؤثر على الحجم التخيلي
+    planet.style.transform = `scale(${scale})`;
+    planet.style.filter = `hue-rotate(${o2 * 2}deg)`; // الأكسجين يغير لون الغلاف
+
+    // منطق التأثير على الحياة (أحياء)
+    let status = document.getElementById('bio-status');
+    let message = "";
+
+    if (g > 25) {
+        message = "<span class='status-bad'>⚠️ تحذير: الجاذبية العالية جداً تسحق العظام وتمنع نمو الأشجار.</span>";
+    } else if (o2 < 12) {
+        message = "<span class='status-bad'>💀 خطر: نسبة الأكسجين غير كافية للتنفس الخلوي.</span>";
+    } else if (o2 > 60) {
+        message = "<span class='status-bad'>🔥 خطر: زيادة الأكسجين تجعل الحرائق تنشب في كل مكان!</span>";
+    } else {
+        message = "<span class='status-good'>✅ الظروف مثالية لنمو الكائنات الحية.</span>";
+    }
+
+    status.innerHTML = message;
+}
+</script>
+
+</body>
+</html>
